@@ -1,0 +1,20 @@
+import string
+
+# Введення речення з перевіркою, щоб у ньому було щонайменше 7 слів
+sentence = input("Введіть речення (щонайменше 7 слів): ")
+words = [word.strip(string.punctuation) for word in sentence.split() if word.strip(string.punctuation)]
+
+while len(words) < 7:
+    sentence = input("У реченні менше 7 слів. Введіть речення ще раз: ")
+    words = [word.strip(string.punctuation) for word in sentence.split() if word.strip(string.punctuation)]
+
+# Пошук найдовшого слова
+longest_word = max(words, key=len)
+
+# Перевірка, чи має воно більше 10 символів
+is_longer_than_10 = len(longest_word) > 10
+
+print("Чи має найдовше слово більше 10 символів:", is_longer_than_10)
+
+if is_longer_than_10:
+    print("Найдовше слово:", longest_word)
